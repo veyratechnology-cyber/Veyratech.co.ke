@@ -45,7 +45,7 @@ export default async function ServicesPage() {
     generateServiceSchema({
       name: service.name,
       description: service.description,
-      url: `https://veyratech.co.ke/services/${service.slug}`,
+      url: `/services/${service.slug}`,
     })
   );
 

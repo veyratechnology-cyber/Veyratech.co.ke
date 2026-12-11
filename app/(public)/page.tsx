@@ -19,14 +19,16 @@ import {
 import { Button } from "@/components/shared";
 import { COMPANY, METHODOLOGY } from "@/lib/constants";
 import StructuredData from "@/components/seo/StructuredData";
-import { generateOrganizationSchema, generateWebSiteSchema, generateLocalBusinessSchema } from "@/lib/seo/structured-data";
+import { generateLocalBusinessSchema } from "@/lib/seo/structured-data";
+import { SITE_URL } from "@/lib/seo/site";
 import HeroVisual from "@/components/public/hero/HeroVisual";
 import QuickContactForm from "@/components/public/QuickContactForm";
+import BizTrackShowcase from "@/components/public/BizTrackShowcase";
 
 export const metadata: Metadata = {
-  title: { absolute: "VeyraTech | Custom Software Development in Kenya" },
-  description: "We build custom software solutions for Kenyan businesses—from websites and mobile apps to complete business management systems. Transform your operations with technology that actually works.",
-  keywords: ["custom software development Kenya", "website development", "business management systems", "POS systems", "mobile app development", "system integration", "software solutions Nairobi"],
+  title: { absolute: "VeyraTech | Technology Consulting & Custom Software in Kenya" },
+  description: "VeyraTech is a Nairobi technology consulting and software development company. We build business management systems, POS and inventory, websites, mobile apps and AI automation for Kenyan businesses.",
+  keywords: ["VeyraTech", "technology consulting Kenya", "IT consulting Nairobi", "custom software development Kenya", "software development company Kenya", "business management systems Kenya", "POS systems Kenya", "website development Kenya", "mobile app development Kenya", "system integration Kenya", "AI automation Kenya"],
 };
 
 const CAPABILITIES = [
@@ -57,6 +59,19 @@ const SERVICES = [
   { icon: TrendingUp, title: "Technology Strategy", description: "Practical roadmaps and expert advice for big technology decisions.", href: "/services" },
 ];
 
+const BIZTRACK_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "BizTrack",
+  url: "https://biztrack.veyratech.co.ke",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web browser",
+  description: "AI-powered business management system for Kenyan businesses: point of sale, M-Pesa payments, inventory, expenses, staff and reports.",
+  offers: { "@type": "Offer", price: "3000", priceCurrency: "KES" },
+  author: { "@id": `${SITE_URL}/#organization` },
+  publisher: { "@id": `${SITE_URL}/#organization` },
+};
+
 const BOOKING_BENEFITS = [
   "A clear picture of what's slowing your business down",
   "Practical options that fit your budget",
@@ -66,8 +81,8 @@ const BOOKING_BENEFITS = [
 export default function HomePage() {
   return (
     <>
-      <StructuredData data={generateWebSiteSchema()} />
       <StructuredData data={generateLocalBusinessSchema()} />
+      <StructuredData data={BIZTRACK_SCHEMA} />
 
       {/* ================================================================ */}
       {/* HOME / HERO                                                       */}
@@ -96,8 +111,9 @@ export default function HomePage() {
               </h1>
 
               <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-text-secondary/90 md:text-xl lg:mx-0">
-                From websites and mobile apps to complete business management systems — we build software that
-                connects your operations and helps you grow.
+                VeyraTech is a technology consulting and software development company in Nairobi. From websites
+                and mobile apps to complete business management systems, we build software that connects your
+                operations and helps you grow.
               </p>
 
               <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
@@ -136,6 +152,11 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
+        </div>
+
+        {/* BizTrack showcase */}
+        <div className="container-custom relative py-8 md:py-10">
+          <BizTrackShowcase />
         </div>
       </section>
 
@@ -240,6 +261,56 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* OUR PRODUCTS                                                      */}
+      {/* ================================================================ */}
+      <section id="products" className="section scroll-mt-20">
+        <div className="container-custom">
+          <div className="max-w-2xl">
+            <span className="eyebrow">Our products</span>
+            <h2 className="section-heading mt-5">Built by us, live on the market</h2>
+            <p className="section-lead">Software we&apos;ve built and run ourselves, used by Kenyan businesses every day.</p>
+          </div>
+
+          <div className="relative mt-14 overflow-hidden rounded-3xl border border-white/10 bg-primary-dark">
+            <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
+            <div className="relative grid gap-10 p-8 md:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-success/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-success">
+                  <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+                  Live
+                </span>
+                <h3 className="mt-5 text-3xl md:text-4xl">BizTrack</h3>
+                <p className="mt-2 font-sora text-lg font-semibold text-secondary">You sell. AI runs the rest.</p>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-secondary/90">
+                  An AI-powered business management system for Kenyan shops — point of sale, M-Pesa payments,
+                  inventory, expenses, staff and reports in one browser-based app.
+                </p>
+                <Button href="https://biztrack.veyratech.co.ke" variant="primary" size="lg" className="mt-8">
+                  Visit BizTrack
+                  <ArrowRight size={20} aria-hidden="true" />
+                </Button>
+              </div>
+
+              <ul className="space-y-3">
+                {[
+                  "Point of sale with M-Pesa STK push, cash and card",
+                  "Live stock levels and low-stock alerts",
+                  "AI morning plan and end-of-day report by SMS and email",
+                  "M-Pesa payments matched against sales",
+                  "Branches and staff permissions",
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-3 rounded-xl border border-white/10 bg-primary/50 p-4 text-text-primary/90">
+                    <CheckCircle2 size={20} className="mt-0.5 flex-shrink-0 text-success" aria-hidden="true" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>

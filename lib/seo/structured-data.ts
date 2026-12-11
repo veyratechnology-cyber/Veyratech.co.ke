@@ -3,7 +3,9 @@
  * Comprehensive schemas for better search engine understanding
  */
 
-const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://veyratech.co.ke';
+import { SITE_URL } from './site';
+
+const baseUrl = SITE_URL;
 
 // Organization Schema - Main company information
 export function getOrganizationSchema() {
@@ -26,7 +28,7 @@ export function getOrganizationSchema() {
       width: 1200,
       height: 630,
     },
-    description: 'Leading technology consulting firm in Kenya providing AI strategy, digital transformation, business automation, and software development services.',
+    description: 'VeyraTech is a technology consulting and custom software development company in Nairobi, Kenya: business management systems, POS and inventory, websites, mobile apps, AI automation and digital transformation.',
     slogan: 'Technology & AI Consulting',
     
     // Contact Information
@@ -100,15 +102,9 @@ export function getOrganizationSchema() {
       'https://www.facebook.com/veyratech',
     ],
     
-    // Aggregate Rating (if you have reviews)
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '24',
-      bestRating: '5',
-      worstRating: '1',
-    },
-    
+    // No aggregateRating here: Google treats ratings a business publishes about itself as
+    // self-serving review markup (manual-action risk). Add only real, on-page reviews, per review.
+
     // Price Range
     priceRange: 'KSH 15,000 - KSH 500,000',
     
@@ -128,18 +124,17 @@ export function getOrganizationSchema() {
 export function getLocalBusinessSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': `${baseUrl}/#localbusiness`,
+    '@type': 'ProfessionalService',
+    // Same entity as the site-wide Organization (app/layout.tsx), so Google merges them.
+    '@id': `${baseUrl}/#organization`,
     name: 'VeyraTech',
     url: baseUrl,
     telephone: '+254-745-247-211',
     email: 'hello@veyratech.co.ke',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '',
       addressLocality: 'Nairobi',
       addressRegion: 'Nairobi',
-      postalCode: '',
       addressCountry: 'KE',
     },
     geo: {
@@ -148,7 +143,6 @@ export function getLocalBusinessSchema() {
       longitude: 36.8219,
     },
     priceRange: 'KSH 15,000 - KSH 500,000',
-    servesCuisine: false,
   };
 }
 
@@ -160,18 +154,12 @@ export function getWebSiteSchema() {
     '@id': `${baseUrl}/#website`,
     url: baseUrl,
     name: 'VeyraTech',
-    description: 'Technology Consulting & AI Strategy in Kenya',
+    alternateName: ['Veyra Tech', 'Veyratech', 'veyratech.co.ke'],
+    description: 'Technology consulting and custom software development in Kenya',
     publisher: {
       '@id': `${baseUrl}/#organization`,
     },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    // No SearchAction: the site has no /search page.
   };
 }
 

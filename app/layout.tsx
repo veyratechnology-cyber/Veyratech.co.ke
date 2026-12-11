@@ -3,6 +3,7 @@ import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { SITE_URL } from "@/lib/seo/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -18,7 +19,7 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://veyratech.co.ke'),
+  metadataBase: new URL(SITE_URL),
   // Each page's canonical URL is its own path on the main domain
   alternates: { canonical: './' },
   applicationName: 'VeyraTech',
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_KE',
-    url: 'https://veyratech.co.ke',
+    url: SITE_URL,
     siteName: 'VeyraTech',
     title: 'VeyraTech | Custom Software Development & Business Solutions Kenya',
     description: 'Transform your business with custom software development, business management systems, POS solutions, and mobile applications in Kenya.',
@@ -98,14 +99,28 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   // Structured data for better SEO
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
+  // One Organization + one WebSite entity, site-wide. Page-level schemas reference these by @id.
+  // WebSite.name/alternateName is what Google uses for the "site name" shown on brand searches.
+  const website = {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: SITE_URL,
     name: 'VeyraTech',
-    alternateName: 'Veyra Technology',
-    url: 'https://veyratech.co.ke',
-    logo: 'https://veyratech.co.ke/apple-icon',
-    description: 'Custom software development company in Kenya specializing in website development, business management systems, POS solutions, mobile applications, and system integration',
+    alternateName: ['Veyra Tech', 'Veyratech', 'veyratech.co.ke'],
+    inLanguage: 'en-KE',
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  };
+
+  const organization = {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: 'VeyraTech',
+    alternateName: ['Veyra Tech', 'Veyratech'],
+    url: SITE_URL,
+    logo: `${SITE_URL}/apple-icon`,
+    email: 'hello@veyratech.co.ke',
+    telephone: '+254745247211',
+    description: 'VeyraTech is a technology consulting and custom software development company in Nairobi, Kenya. We build business management systems, POS and inventory systems, websites, mobile apps and AI automation, and we built BizTrack, an AI business management system for Kenyan businesses.',
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'KE',
@@ -123,33 +138,28 @@ export default function RootLayout({
       '@type': 'Country',
       name: 'Kenya',
     },
-    serviceType: [
+    knowsAbout: [
+      'Technology Consulting',
       'Custom Software Development',
       'Website Development',
       'Business Management Systems',
       'POS & Inventory Systems',
       'Mobile Application Development',
       'System Integration',
-      'AI & Automation',
-      'Technology Consulting',
-    ],
-    knowsAbout: [
-      'Software Development',
-      'Web Development',
-      'Mobile Development',
-      'Business Systems',
-      'System Integration',
-      'Business Technology',
-      'AI Automation',
+      'M-Pesa Integration',
+      'AI & Business Automation',
+      'Digital Transformation',
     ],
   };
+
+  const jsonLd = { '@context': 'https://schema.org', '@graph': [organization, website] };
 
   return (
     <html lang="en" className={`${inter.variable} ${sora.variable}`}>
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\u003c') }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
       </head>
       <body>

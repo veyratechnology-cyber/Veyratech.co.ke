@@ -6,10 +6,12 @@
 import { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
 import { SOLUTIONS_DROPDOWN } from '@/lib/constants';
+import { SITE_URL } from '@/lib/seo/site';
 
 export const revalidate = 3600; // rebuild at most once an hour
 
-const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://veyratech.co.ke').replace(/\/$/, '');
+// Must be the canonical (non-redirecting) host, or Google treats every entry as a redirect.
+const baseUrl = SITE_URL;
 
 type Freq = 'daily' | 'weekly' | 'monthly' | 'yearly';
 

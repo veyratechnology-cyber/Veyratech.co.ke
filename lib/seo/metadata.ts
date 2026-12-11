@@ -4,6 +4,7 @@
  */
 
 import { Metadata } from 'next';
+import { SITE_URL } from './site';
 
 export interface SEOConfig {
   title: string;
@@ -20,7 +21,7 @@ export interface SEOConfig {
 
 const siteConfig = {
   name: 'VeyraTech',
-  url: process.env.NEXT_PUBLIC_APP_URL || 'https://veyratech.co.ke',
+  url: SITE_URL,
   description: 'Technology consulting, AI strategy, and digital transformation solutions in Kenya. Expert guidance for businesses adopting AI, automation, and modern technology.',
   keywords: [
     'technology consulting Kenya',
@@ -118,10 +119,6 @@ export function generateMetadata(config: SEOConfig): Metadata {
       },
     },
 
-    // Verification
-    verification: {
-      google: process.env.GOOGLE_VERIFICATION_CODE,
-    },
   };
 }
 
@@ -216,7 +213,7 @@ export function generateOrganizationSchema() {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+254-XXX-XXX-XXX',
+      telephone: '+254745247211',
       contactType: 'Customer Service',
       email: 'hello@veyratech.co.ke',
       availableLanguage: ['English', 'Swahili'],

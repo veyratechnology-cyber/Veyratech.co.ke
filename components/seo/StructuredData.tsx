@@ -10,7 +10,7 @@ interface StructuredDataProps {
 }
 
 // Escape "<" so a value can never close the script tag.
-const serialize = (data: unknown) => JSON.stringify(data).replace(/</g, "\u003c");
+const serialize = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 export function StructuredData({ data }: StructuredDataProps) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(data) }} />;
