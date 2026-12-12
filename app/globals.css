@@ -148,7 +148,7 @@
   
   /* Section Spacing */
   .section {
-    @apply py-16 md:py-24;
+    @apply py-14 md:py-20;
   }
   
   /* Gradient Text */

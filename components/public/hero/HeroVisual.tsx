@@ -44,7 +44,7 @@ export default function HeroVisual() {
   }, []);
 
   return (
-    <div ref={wrapper} className="relative aspect-square w-full max-w-[560px] mx-auto" aria-hidden="true">
+    <div ref={wrapper} className="relative aspect-square w-full max-w-[460px] mx-auto" aria-hidden="true">
       <div className="absolute inset-[12%] rounded-full bg-secondary/15 blur-3xl" />
       {mode === "3d" ? <HeroScene active={inView} /> : <StaticSystem />}
     </div>

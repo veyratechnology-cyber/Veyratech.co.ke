@@ -91,8 +91,8 @@ export default function HomePage() {
         <div className="pointer-events-none absolute inset-0 bg-glow" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true" />
 
-        <div className="container-custom relative pb-10 pt-12 md:pt-16 lg:pb-16">
-          <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
+        <div className="container-custom relative pb-6 pt-6 md:pt-8 lg:pb-8">
+          <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
             <div className="animate-rise text-center lg:text-left">
               <span className="eyebrow">
                 <span className="h-1.5 w-1.5 rounded-full bg-secondary shadow-[0_0_10px_rgba(252,132,54,0.9)]" />
@@ -110,13 +110,13 @@ export default function HomePage() {
                 your business
               </h1>
 
-              <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-text-secondary/90 md:text-xl lg:mx-0">
+              <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-text-secondary/90 md:text-xl lg:mx-0">
                 VeyraTech is a technology consulting and software development company in Nairobi. From websites
                 and mobile apps to complete business management systems, we build software that connects your
                 operations and helps you grow.
               </p>
 
-              <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
                 <Button href="/book-consultation" variant="primary" size="lg">
                   Book a Consultation Today
                   <ArrowRight size={20} aria-hidden="true" />
@@ -126,7 +126,7 @@ export default function HomePage() {
                 </Button>
               </div>
 
-              <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-text-muted/80 lg:justify-start">
+              <ul className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-text-muted/80 lg:justify-start">
                 {["60-minute expert session", "No sales pitch", "Plain-English advice"].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <CheckCircle2 size={16} className="text-success" aria-hidden="true" />
@@ -141,7 +141,7 @@ export default function HomePage() {
         </div>
 
         {/* Capability strip */}
-        <div className="relative border-y border-white/5 bg-primary-dark/60 py-5 backdrop-blur-sm">
+        <div className="relative border-y border-white/5 bg-primary-dark/60 py-4 backdrop-blur-sm">
           <div className="container-custom">
             <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-medium text-text-muted/70">
               {CAPABILITIES.map((c) => (
@@ -155,7 +155,7 @@ export default function HomePage() {
         </div>
 
         {/* BizTrack showcase */}
-        <div className="container-custom relative py-8 md:py-10">
+        <div className="container-custom relative py-6">
           <BizTrackShowcase />
         </div>
       </section>
@@ -163,7 +163,7 @@ export default function HomePage() {
       {/* ================================================================ */}
       {/* ABOUT US                                                          */}
       {/* ================================================================ */}
-      <section id="about" className="section scroll-mt-20">
+      <section id="about" className="section scroll-mt-20 pt-10 md:pt-14">
         <div className="container-custom">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
