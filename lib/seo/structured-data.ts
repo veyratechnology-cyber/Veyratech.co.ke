@@ -3,7 +3,7 @@
  * Comprehensive schemas for better search engine understanding
  */
 
-import { SITE_URL } from './site';
+import { SITE_URL, SOCIAL_PROFILES } from './site';
 
 const baseUrl = SITE_URL;
 
@@ -96,11 +96,8 @@ export function getOrganizationSchema() {
     },
     
     // Social Media Profiles
-    sameAs: [
-      'https://www.linkedin.com/company/veyratech',
-      'https://twitter.com/veyratech',
-      'https://www.facebook.com/veyratech',
-    ],
+    // Only profiles verified as ours (see SOCIAL_PROFILES in ./site).
+    ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES.map((p) => p.url) } : {}),
     
     // No aggregateRating here: Google treats ratings a business publishes about itself as
     // self-serving review markup (manual-action risk). Add only real, on-page reviews, per review.

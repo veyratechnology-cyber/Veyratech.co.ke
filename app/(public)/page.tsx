@@ -26,7 +26,7 @@ import QuickContactForm from "@/components/public/QuickContactForm";
 import BizTrackShowcase from "@/components/public/BizTrackShowcase";
 
 export const metadata: Metadata = {
-  title: { absolute: "VeyraTech | Technology Consulting & Software Engineering Firm" },
+  title: { absolute: "VeyraTech Kenya | Technology Consulting & Software Engineering Firm" },
   description: "VeyraTech is a technology consulting and software engineering firm based in Nairobi, Kenya, working with businesses in Africa and around the world. Technology strategy, AI adoption, digital transformation and custom software, from first advice to delivery.",
   keywords: ["VeyraTech", "technology consulting firm", "IT consulting company", "digital transformation consulting", "AI consulting", "software engineering company", "technology consulting Africa", "technology consulting Kenya", "IT consulting Nairobi", "custom software development Kenya", "software development company Kenya", "business management systems Kenya", "POS systems Kenya", "website development Kenya", "mobile app development Kenya", "system integration Kenya", "AI automation Kenya"],
 };

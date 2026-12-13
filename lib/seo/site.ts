@@ -9,3 +9,11 @@
 export const SITE_URL = "https://www.veyratech.co.ke";
 
 export const absoluteUrl = (path = "/") => (path.startsWith("http") ? path : `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`);
+
+/**
+ * Social / business profiles that are verified to belong to VeyraTech (Nairobi, Kenya).
+ * Used for the footer icons and the Organization `sameAs` that tells Google which profiles are ours.
+ * Only add URLs the company controls: other "Veyra" companies exist (veyratech.in, facebook.com/veyratech
+ * is "Veyra Technologies, Inc."), and pointing at their profiles merges us with them in search.
+ */
+export const SOCIAL_PROFILES: { platform: "linkedin" | "x" | "facebook" | "instagram" | "google"; url: string }[] = [];

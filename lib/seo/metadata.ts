@@ -4,7 +4,7 @@
  */
 
 import { Metadata } from 'next';
-import { SITE_URL } from './site';
+import { SITE_URL, SOCIAL_PROFILES } from './site';
 
 export interface SEOConfig {
   title: string;
@@ -35,7 +35,6 @@ const siteConfig = {
     'business technology',
     'Nairobi tech consulting',
   ],
-  twitter: '@veyratech',
   locale: 'en_KE',
 };
 
@@ -96,8 +95,6 @@ export function generateMetadata(config: SEOConfig): Metadata {
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      site: siteConfig.twitter,
-      creator: siteConfig.twitter,
       images: [imageUrl],
     },
 
@@ -218,10 +215,7 @@ export function generateOrganizationSchema() {
       email: 'hello@veyratech.co.ke',
       availableLanguage: ['English', 'Swahili'],
     },
-    sameAs: [
-      'https://www.linkedin.com/company/veyratech',
-      'https://twitter.com/veyratech',
-    ],
+    ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES.map((p) => p.url) } : {}),
   };
 }
 

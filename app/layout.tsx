@@ -3,7 +3,7 @@ import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
-import { SITE_URL } from "@/lib/seo/site";
+import { SITE_URL, SOCIAL_PROFILES } from "@/lib/seo/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -106,7 +106,7 @@ export default function RootLayout({
     '@id': `${SITE_URL}/#website`,
     url: SITE_URL,
     name: 'VeyraTech',
-    alternateName: ['Veyra Tech', 'Veyratech', 'veyratech.co.ke'],
+    alternateName: ['Veyra Tech', 'Veyratech', 'VeyraTech Kenya', 'veyratech.co.ke'],
     inLanguage: 'en-KE',
     publisher: { '@id': `${SITE_URL}/#organization` },
   };
@@ -115,8 +115,9 @@ export default function RootLayout({
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: 'VeyraTech',
-    alternateName: ['Veyra Tech', 'Veyratech'],
+    alternateName: ['Veyra Tech', 'Veyratech', 'VeyraTech Kenya'],
     url: SITE_URL,
+    ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES.map((p) => p.url) } : {}),
     logo: `${SITE_URL}/apple-icon`,
     email: 'hello@veyratech.co.ke',
     telephone: '+254745247211',

@@ -2,13 +2,18 @@ import React from "react";
 import Link from "next/link";
 import { Logo, Button } from "@/components/shared";
 import { COMPANY, SOLUTIONS_DROPDOWN } from "@/lib/constants";
-import { Mail, Phone, Linkedin, Twitter, ArrowRight } from "lucide-react";
+import { Mail, Phone, Linkedin, Twitter, Facebook, Instagram, MapPin, ArrowRight } from "lucide-react";
+import { SOCIAL_PROFILES } from "@/lib/seo/site";
 
-// Same profiles as the structured data in lib/seo/structured-data.ts
-const SOCIAL_LINKS = [
-  { href: "https://www.linkedin.com/company/veyratech", label: "VeyraTech on LinkedIn", icon: Linkedin },
-  { href: "https://twitter.com/veyratech", label: "VeyraTech on X (Twitter)", icon: Twitter },
-];
+// Verified profiles only (lib/seo/site.ts); also used as Organization sameAs.
+const SOCIAL_META = {
+  linkedin: { label: "VeyraTech on LinkedIn", icon: Linkedin },
+  x: { label: "VeyraTech on X", icon: Twitter },
+  facebook: { label: "VeyraTech on Facebook", icon: Facebook },
+  instagram: { label: "VeyraTech on Instagram", icon: Instagram },
+  google: { label: "VeyraTech on Google Maps", icon: MapPin },
+} as const;
+const SOCIAL_LINKS = SOCIAL_PROFILES.map((p) => ({ href: p.url, ...SOCIAL_META[p.platform] }));
 
 const COMPANY_LINKS = [
   { href: "/about", label: "About Us" },
@@ -54,6 +59,7 @@ export function Footer() {
           <div>
             <Logo variant="full" theme="dark" className="mb-6" />
             <p className="max-w-sm text-sm leading-relaxed text-text-muted/80">{COMPANY.description}</p>
+            {SOCIAL_LINKS.length > 0 && (
             <div className="mt-6 flex gap-3">
               {SOCIAL_LINKS.map(({ href, label, icon: Icon }) => (
                 <a
@@ -68,6 +74,7 @@ export function Footer() {
                 </a>
               ))}
             </div>
+            )}
           </div>
 
           <FooterColumn title="Company">
