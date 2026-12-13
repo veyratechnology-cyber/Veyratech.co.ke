@@ -26,11 +26,6 @@ const config: Config = {
         "text-secondary": "#E5E5E5",
         "text-muted": "#CCCCCC",
         success: "#34C77B",
-        // Light-section palette (homepage light bands)
-        mist: "#EEF3F9",
-        line: "#D3DCE7",
-        "ink-muted": "#4A5B70",
-        ember: "#B4501A", // orange for text on light backgrounds (AA contrast)
         border: "rgba(255, 255, 255, 0.10)",
         
         // Keep legacy colors for backward compatibility (will be phased out)

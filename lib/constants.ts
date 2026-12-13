@@ -266,7 +266,7 @@ export const METHODOLOGY = [
   {
     number: "01",
     phase: "Discovery",
-    title: "Understanding your challenges",
+    title: "Understanding Your Challenges",
     description: "We begin by deeply understanding your business, challenges, goals, and current technology landscape through collaborative workshops and assessments.",
     details: "We begin by deeply understanding your business, challenges, goals, and current technology landscape through collaborative workshops and assessments.",
     deliverables: ["Current state assessment", "Problem definition", "Opportunity identification"],
@@ -274,7 +274,7 @@ export const METHODOLOGY = [
   {
     number: "02",
     phase: "Strategy",
-    title: "Crafting your roadmap",
+    title: "Crafting Your Roadmap",
     description: "We develop a clear, actionable technology strategy aligned with your business objectives, complete with prioritized initiatives and expected outcomes.",
     details: "We develop a clear, actionable technology strategy aligned with your business objectives, complete with prioritized initiatives and expected outcomes.",
     deliverables: ["Technology strategy", "Implementation roadmap", "Business case & ROI analysis"],
@@ -282,7 +282,7 @@ export const METHODOLOGY = [
   {
     number: "03",
     phase: "Implementation",
-    title: "Bringing solutions to life",
+    title: "Bringing Solutions to Life",
     description: "We work alongside your team to implement solutions, whether that's AI systems, automation, software development, or process transformation.",
     details: "We work alongside your team to implement solutions, whether that's AI systems, automation, software development, or process transformation.",
     deliverables: ["Solution development", "System integration", "Training & enablement"],
@@ -290,7 +290,7 @@ export const METHODOLOGY = [
   {
     number: "04",
     phase: "Optimization",
-    title: "Continuous improvement",
+    title: "Continuous Improvement",
     description: "We measure results, gather feedback, and continuously refine solutions to ensure they continue delivering value as your business evolves.",
     details: "We measure results, gather feedback, and continuously refine solutions to ensure they continue delivering value as your business evolves.",
     deliverables: ["Performance monitoring", "Iterative improvements", "Ongoing support"],
