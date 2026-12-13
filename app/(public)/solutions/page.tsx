@@ -5,8 +5,8 @@ import { ArrowRight, Code, Smartphone, ShoppingCart, Settings, Zap, Network, Bot
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Software Solutions",
-  description: "Explore our software development solutions including Website Development, Custom Software, Business Systems, POS, Mobile Apps, System Integration, and AI Automation.",
+  title: "Software Development Solutions: Custom Software, Apps & Systems",
+  description: "Software development solutions from VeyraTech, a Nairobi-based technology firm: websites, custom software, business systems, POS, mobile apps, system integration and AI automation.",
   keywords: ["software solutions Kenya", "custom software", "website development", "mobile apps", "business systems"],
 };
 

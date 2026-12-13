@@ -7,8 +7,8 @@ import StructuredData from "@/components/seo/StructuredData";
 import { generateOrganizationSchema } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = {
-  title: "About Us - Software Developers Who Understand Business",
-  description: "We started VeyraTech to build software solutions that Kenyan businesses actually need—from websites and mobile apps to complete business management systems. Here's our story.",
+  title: "About VeyraTech: Technology Consulting Firm in Nairobi, Kenya",
+  description: "VeyraTech is a technology consulting and software engineering firm based in Nairobi, working with businesses in Kenya, Africa and worldwide. Our story, our approach and our promise.",
 };
 
 export default function AboutPage() {
