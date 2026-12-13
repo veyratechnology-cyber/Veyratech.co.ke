@@ -26,21 +26,21 @@ import QuickContactForm from "@/components/public/QuickContactForm";
 import BizTrackShowcase from "@/components/public/BizTrackShowcase";
 
 export const metadata: Metadata = {
-  title: { absolute: "VeyraTech | Technology Consulting & Custom Software in Kenya" },
-  description: "VeyraTech is a Nairobi technology consulting and software development company. We build business management systems, POS and inventory, websites, mobile apps and AI automation for Kenyan businesses.",
-  keywords: ["VeyraTech", "technology consulting Kenya", "IT consulting Nairobi", "custom software development Kenya", "software development company Kenya", "business management systems Kenya", "POS systems Kenya", "website development Kenya", "mobile app development Kenya", "system integration Kenya", "AI automation Kenya"],
+  title: { absolute: "VeyraTech | Technology Consulting & Software Engineering Firm" },
+  description: "VeyraTech is a technology consulting and software engineering firm based in Nairobi, Kenya, working with businesses in Africa and around the world. Technology strategy, AI adoption, digital transformation and custom software, from first advice to delivery.",
+  keywords: ["VeyraTech", "technology consulting firm", "IT consulting company", "digital transformation consulting", "AI consulting", "software engineering company", "technology consulting Africa", "technology consulting Kenya", "IT consulting Nairobi", "custom software development Kenya", "software development company Kenya", "business management systems Kenya", "POS systems Kenya", "website development Kenya", "mobile app development Kenya", "system integration Kenya", "AI automation Kenya"],
 };
 
 const CAPABILITIES = [
-  "Websites",
-  "Mobile Apps",
-  "POS Systems",
-  "Inventory",
-  "CRM",
-  "M-Pesa Integration",
-  "Business Automation",
-  "AI Solutions",
-  "Cloud & Hosting",
+  "Technology Strategy",
+  "Digital Transformation",
+  "AI Adoption",
+  "Custom Software",
+  "Cloud & Infrastructure",
+  "Systems Integration",
+  "Payments & M-Pesa",
+  "Web & Mobile",
+  "Process Automation",
 ];
 
 const VALUES = [
@@ -51,12 +51,12 @@ const VALUES = [
 ];
 
 const SERVICES = [
-  { icon: Code, title: "Custom Software", description: "Business management systems, POS, inventory and CRM built around how you work.", href: "/solutions/custom-software" },
-  { icon: Sparkles, title: "Websites & Mobile Apps", description: "Fast, professional websites and apps that win customers and take payments.", href: "/solutions/website-development" },
-  { icon: Workflow, title: "Business Automation", description: "Eliminate repetitive work. Free your team for higher-value activities.", href: "/services" },
-  { icon: Lightbulb, title: "AI Consulting", description: "Cut through the hype. Find where AI creates real, measurable value.", href: "/services" },
-  { icon: Shield, title: "Digital Transformation", description: "Modernize operations, connect systems and move to the cloud without disruption.", href: "/services" },
-  { icon: TrendingUp, title: "Technology Strategy", description: "Practical roadmaps and expert advice for big technology decisions.", href: "/services" },
+  { icon: TrendingUp, title: "Technology Strategy", description: "Roadmaps, architecture and investment advice for your biggest technology decisions.", href: "/services" },
+  { icon: Lightbulb, title: "AI Consulting", description: "Find where AI creates measurable value in your business, then put it to work responsibly.", href: "/solutions/ai-automation" },
+  { icon: Shield, title: "Digital Transformation", description: "Modernise operations, connect systems and move to the cloud without disrupting the business.", href: "/services" },
+  { icon: Code, title: "Custom Software", description: "Business and enterprise systems engineered around how your organisation actually works.", href: "/solutions/custom-software" },
+  { icon: Workflow, title: "Automation & Integration", description: "Connect your platforms, payments and data, and remove manual work between them.", href: "/solutions/system-integration" },
+  { icon: Sparkles, title: "Web & Mobile Products", description: "Customer-facing websites and apps, designed and engineered to international standards.", href: "/solutions/website-development" },
 ];
 
 const BIZTRACK_SCHEMA = {
@@ -96,11 +96,11 @@ export default function HomePage() {
             <div className="animate-rise text-center lg:text-left">
               <span className="eyebrow">
                 <span className="h-1.5 w-1.5 rounded-full bg-secondary shadow-[0_0_10px_rgba(252,132,54,0.9)]" />
-                Software for Kenyan businesses
+                Technology consulting, from Nairobi to the world
               </span>
 
               <h1 className="mt-6 text-4xl font-bold leading-[1.05] sm:text-5xl md:text-6xl xl:text-[4.5rem]">
-                Custom software that{" "}
+                Technology consulting that{" "}
                 <span className="relative whitespace-nowrap text-secondary">
                   transforms
                   <svg className="absolute -bottom-2 left-0 w-full" height="12" viewBox="0 0 200 12" fill="none" aria-hidden="true" preserveAspectRatio="none">
@@ -111,9 +111,9 @@ export default function HomePage() {
               </h1>
 
               <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-text-secondary/90 md:text-xl lg:mx-0">
-                VeyraTech is a technology consulting and software development company in Nairobi. From websites
-                and mobile apps to complete business management systems, we build software that connects your
-                operations and helps you grow.
+                VeyraTech is a technology consulting and software engineering firm based in Nairobi, working with
+                businesses in Kenya and around the world. We help you decide what to build, then we build it:
+                strategy, AI adoption, digital transformation and custom software.
               </p>
 
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
@@ -127,7 +127,7 @@ export default function HomePage() {
               </div>
 
               <ul className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-text-muted/80 lg:justify-start">
-                {["60-minute expert session", "No sales pitch", "Plain-English advice"].map((item) => (
+                {["Strategy through delivery", "Remote engagements worldwide", "Plain-English advice"].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <CheckCircle2 size={16} className="text-success" aria-hidden="true" />
                     {item}
@@ -168,12 +168,12 @@ export default function HomePage() {
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
               <span className="eyebrow">About us</span>
-              <h2 className="section-heading mt-5">Technology that makes your work easier — not harder</h2>
+              <h2 className="section-heading mt-5">Independent advice, engineered results</h2>
               <div className="mt-6 space-y-5 text-lg leading-relaxed text-text-secondary/90">
                 <p>
-                  Most technology firms will try to sell you a $500K enterprise solution when you really just need a
-                  $5K workflow improvement. We started VeyraTech because we were tired of seeing businesses get burned
-                  by consultants who prioritize billable hours over results.
+                  Many technology firms sell large, expensive systems when a simpler change would do. VeyraTech works
+                  differently: we diagnose first, recommend what genuinely fits, and only then build. The approach is the
+                  same for a growing business in Nairobi and an established company abroad.
                 </p>
                 <p>
                   <strong className="text-text-primary">Our promise:</strong> we&apos;ll tell you if you don&apos;t need
@@ -211,8 +211,8 @@ export default function HomePage() {
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <span className="eyebrow">Services</span>
-              <h2 className="section-heading mt-5">What we build for you</h2>
-              <p className="section-lead">No fluff, no complexity. Real solutions for real business problems.</p>
+              <h2 className="section-heading mt-5">Advisory and engineering under one roof</h2>
+              <p className="section-lead">We advise on the right technology decisions, then engineer the solution, so strategy and delivery never drift apart.</p>
             </div>
             <Button href="/services" variant="secondary" className="flex-shrink-0">
               All Services
@@ -273,7 +273,7 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <span className="eyebrow">Our products</span>
             <h2 className="section-heading mt-5">Built by us, live on the market</h2>
-            <p className="section-lead">Software we&apos;ve built and run ourselves, used by Kenyan businesses every day.</p>
+            <p className="section-lead">We don&apos;t only advise. We build and run our own software, used by businesses every day.</p>
           </div>
 
           <div className="relative mt-14 overflow-hidden rounded-3xl border border-white/10 bg-primary-dark">
@@ -330,7 +330,8 @@ export default function HomePage() {
                 </span>
                 <h2 className="mt-6 text-4xl md:text-5xl">Let&apos;s talk about your business</h2>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-secondary/90">
-                  An honest conversation about your challenges and how technology can help. No sales pitch, no jargon.
+                  An honest conversation about your challenges and how technology can help, online from anywhere in the
+                  world or in person in Nairobi. No sales pitch, no jargon.
                 </p>
                 <ul className="mt-8 space-y-3">
                   {BOOKING_BENEFITS.map((b) => (
@@ -347,7 +348,7 @@ export default function HomePage() {
                   {[
                     { icon: CalendarCheck, title: "Pick a time", text: "Choose a date that suits you" },
                     { icon: MessageSquare, title: "Tell us your challenge", text: "A few details so we come prepared" },
-                    { icon: Clock, title: "Meet online or in person", text: "Google Meet, phone, or at your office" },
+                    { icon: Clock, title: "Meet online or in person", text: "Google Meet from anywhere, or in person in Nairobi" },
                   ].map(({ icon: Icon, title, text }) => (
                     <div key={title} className="flex items-center gap-4">
                       <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-secondary/10 text-secondary">

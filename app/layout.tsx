@@ -120,7 +120,7 @@ export default function RootLayout({
     logo: `${SITE_URL}/apple-icon`,
     email: 'hello@veyratech.co.ke',
     telephone: '+254745247211',
-    description: 'VeyraTech is a technology consulting and custom software development company in Nairobi, Kenya. We build business management systems, POS and inventory systems, websites, mobile apps and AI automation, and we built BizTrack, an AI business management system for Kenyan businesses.',
+    description: 'VeyraTech is a technology consulting and software engineering firm based in Nairobi, Kenya, working with businesses in Africa and around the world: technology strategy, AI adoption, digital transformation, custom software, systems integration, and BizTrack, our AI business management system.',
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'KE',
@@ -134,10 +134,7 @@ export default function RootLayout({
       availableLanguage: ['English'],
       areaServed: 'KE',
     },
-    areaServed: {
-      '@type': 'Country',
-      name: 'Kenya',
-    },
+    areaServed: [{ '@type': 'Country', name: 'Kenya' }, 'Africa', 'Worldwide'],
     knowsAbout: [
       'Technology Consulting',
       'Custom Software Development',
