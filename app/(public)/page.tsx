@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import {
   ArrowRight,
@@ -21,7 +22,7 @@ import { COMPANY, METHODOLOGY } from "@/lib/constants";
 import StructuredData from "@/components/seo/StructuredData";
 import { generateLocalBusinessSchema } from "@/lib/seo/structured-data";
 import { SITE_URL } from "@/lib/seo/site";
-import HeroVisual from "@/components/public/hero/HeroVisual";
+import ConsultationCard from "@/components/public/hero/ConsultationCard";
 import QuickContactForm from "@/components/public/QuickContactForm";
 import BizTrackShowcase from "@/components/public/BizTrackShowcase";
 
@@ -87,12 +88,22 @@ export default function HomePage() {
       {/* ================================================================ */}
       {/* HOME / HERO                                                       */}
       {/* ================================================================ */}
-      <section id="home" className="relative -mt-20 overflow-hidden pt-20">
-        <div className="pointer-events-none absolute inset-0 bg-glow" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true" />
+      <section id="home" className="relative -mt-20 overflow-hidden">
+        {/* Photo background: a consulting session (Unsplash licence) */}
+        <div className="relative pt-20">
+          <Image
+            src="/images/hero-consultation.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary-dark/95 via-primary-dark/85 to-primary-dark/70 lg:via-primary-dark/65 lg:to-primary-dark/30" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-primary-dark/70 via-transparent to-primary-dark" aria-hidden="true" />
 
-        <div className="container-custom relative pb-6 pt-6 md:pt-8 lg:pb-8">
-          <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
+        <div className="container-custom relative pb-14 pt-10 md:pt-14 lg:pb-20">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
             <div className="animate-rise text-center lg:text-left">
               <span className="eyebrow">
                 <span className="h-1.5 w-1.5 rounded-full bg-secondary shadow-[0_0_10px_rgba(252,132,54,0.9)]" />
@@ -136,8 +147,9 @@ export default function HomePage() {
               </ul>
             </div>
 
-            <HeroVisual />
+            <ConsultationCard />
           </div>
+        </div>
         </div>
 
         {/* Capability strip */}
