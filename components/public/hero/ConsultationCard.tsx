@@ -26,7 +26,7 @@ export default function ConsultationCard() {
   }, []);
 
   return (
-    <div className="relative mx-auto w-full max-w-[460px] lg:ml-auto lg:mr-0">
+    <div className="relative mx-auto w-full max-w-[460px] 2xl:max-w-[540px] lg:ml-auto lg:mr-0">
       <div className="rounded-3xl border border-white/15 bg-primary-dark/75 p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] backdrop-blur-md sm:p-8">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-xl font-semibold">Your first consultation</h2>

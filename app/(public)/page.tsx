@@ -89,28 +89,28 @@ export default function HomePage() {
       {/* HOME / HERO                                                       */}
       {/* ================================================================ */}
       <section id="home" className="relative -mt-20 overflow-hidden">
-        {/* Photo background: a consulting session (Unsplash licence) */}
+        {/* Photo background: an African team in a consulting session (Pexels licence) */}
         <div className="relative pt-20">
           <Image
-            src="/images/hero-consultation.jpg"
+            src="/images/hero-consultation-team.jpg"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[50%_30%]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary-dark/95 via-primary-dark/85 to-primary-dark/70 lg:via-primary-dark/65 lg:to-primary-dark/30" aria-hidden="true" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-primary-dark/70 via-transparent to-primary-dark" aria-hidden="true" />
 
-        <div className="container-custom relative pb-14 pt-10 md:pt-14 lg:pb-20">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+        <div className="container-custom relative pb-14 pt-10 md:pt-14 lg:pb-20 2xl:pb-28 2xl:pt-20">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 2xl:gap-24">
             <div className="animate-rise text-center lg:text-left">
               <span className="eyebrow">
                 <span className="h-1.5 w-1.5 rounded-full bg-secondary shadow-[0_0_10px_rgba(252,132,54,0.9)]" />
                 Technology consulting, from Nairobi to the world
               </span>
 
-              <h1 className="mt-6 text-4xl font-bold leading-[1.05] sm:text-5xl md:text-6xl xl:text-[4.5rem]">
+              <h1 className="mt-6 text-4xl font-bold leading-[1.05] sm:text-5xl md:text-6xl xl:text-[4.5rem] 2xl:text-[5.5rem]">
                 Technology consulting that{" "}
                 <span className="relative whitespace-nowrap text-secondary">
                   transforms
@@ -121,7 +121,7 @@ export default function HomePage() {
                 your business
               </h1>
 
-              <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-text-secondary/90 md:text-xl lg:mx-0">
+              <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-text-secondary/90 md:text-xl lg:mx-0 2xl:max-w-2xl 2xl:text-2xl">
                 VeyraTech is a technology consulting and software engineering firm based in Nairobi, working with
                 businesses in Kenya and around the world. We help you decide what to build, then we build it:
                 strategy, AI adoption, digital transformation and custom software.
@@ -173,52 +173,9 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================ */}
-      {/* ABOUT US                                                          */}
-      {/* ================================================================ */}
-      <section id="about" className="section scroll-mt-20 pt-10 md:pt-14">
-        <div className="container-custom">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <span className="eyebrow">About us</span>
-              <h2 className="section-heading mt-5">Independent advice, engineered results</h2>
-              <div className="mt-6 space-y-5 text-lg leading-relaxed text-text-secondary/90">
-                <p>
-                  Many technology firms sell large, expensive systems when a simpler change would do. VeyraTech works
-                  differently: we diagnose first, recommend what genuinely fits, and only then build. The approach is the
-                  same for a growing business in Nairobi and an established company abroad.
-                </p>
-                <p>
-                  <strong className="text-text-primary">Our promise:</strong> we&apos;ll tell you if you don&apos;t need
-                  us, and we&apos;ll always recommend the simplest solution that solves your problem.
-                </p>
-              </div>
-              <Button href="/about" variant="secondary" className="mt-8">
-                More About Us
-                <ArrowRight size={18} aria-hidden="true" />
-              </Button>
-            </div>
-
-            <div className="grid content-start gap-4 sm:grid-cols-2">
-              {VALUES.map((v, i) => (
-                <div key={v.title} className="panel p-6 transition-colors hover:border-secondary/30">
-                  <span className="font-sora text-sm font-semibold text-secondary">0{i + 1}</span>
-                  <h3 className="mt-3 text-lg">{v.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-text-secondary/85">{v.text}</p>
-                </div>
-              ))}
-              <blockquote className="sm:col-span-2 rounded-2xl border-l-4 border-secondary bg-secondary/[0.07] p-6 font-sora text-lg font-semibold leading-snug text-text-primary">
-                &ldquo;Good technology should be invisible. It should just make your work easier and your business run
-                better.&rdquo;
-              </blockquote>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================ */}
       {/* SERVICES                                                          */}
       {/* ================================================================ */}
-      <section id="services" className="section scroll-mt-20 border-y border-white/5 bg-primary-dark">
+      <section id="services" className="section scroll-mt-20 border-y border-white/5 bg-primary-dark pt-12 md:pt-16">
         <div className="container-custom">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -232,7 +189,7 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:gap-6">
             {SERVICES.map(({ icon: Icon, title, description, href }) => (
               <Link
                 key={title}
@@ -322,6 +279,49 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* ABOUT US                                                          */}
+      {/* ================================================================ */}
+      <section id="about" className="section scroll-mt-20 border-y border-white/5 bg-primary-dark">
+        <div className="container-custom">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <span className="eyebrow">About us</span>
+              <h2 className="section-heading mt-5">Independent advice, engineered results</h2>
+              <div className="mt-6 space-y-5 text-lg leading-relaxed text-text-secondary/90">
+                <p>
+                  Many technology firms sell large, expensive systems when a simpler change would do. VeyraTech works
+                  differently: we diagnose first, recommend what genuinely fits, and only then build. The approach is the
+                  same for a growing business in Nairobi and an established company abroad.
+                </p>
+                <p>
+                  <strong className="text-text-primary">Our promise:</strong> we&apos;ll tell you if you don&apos;t need
+                  us, and we&apos;ll always recommend the simplest solution that solves your problem.
+                </p>
+              </div>
+              <Button href="/about" variant="secondary" className="mt-8">
+                More About Us
+                <ArrowRight size={18} aria-hidden="true" />
+              </Button>
+            </div>
+
+            <div className="grid content-start gap-4 sm:grid-cols-2 2xl:gap-5">
+              {VALUES.map((v, i) => (
+                <div key={v.title} className="panel p-6 transition-colors hover:border-secondary/30">
+                  <span className="font-sora text-sm font-semibold text-secondary">0{i + 1}</span>
+                  <h3 className="mt-3 text-lg">{v.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-text-secondary/85">{v.text}</p>
+                </div>
+              ))}
+              <blockquote className="sm:col-span-2 rounded-2xl border-l-4 border-secondary bg-secondary/[0.07] p-6 font-sora text-lg font-semibold leading-snug text-text-primary">
+                &ldquo;Good technology should be invisible. It should just make your work easier and your business run
+                better.&rdquo;
+              </blockquote>
             </div>
           </div>
         </div>
